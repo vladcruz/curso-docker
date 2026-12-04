@@ -1,0 +1,7 @@
+.git
+.gitignore
+.gitattributes
+README.md
+LICENSE
+docker-compose.yml
+.DS_Store

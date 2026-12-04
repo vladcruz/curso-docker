@@ -1,0 +1,456 @@
+/* ==========================================================================
+   Curso Básico de Docker do Vlad — Estilo Flat Vetorial
+   Identidade visual fiel à paleta e tipografia de vladcruz.com.br
+   ========================================================================== */
+
+:root {
+  --bg-main: #090d16;
+  --bg-secondary: #0f172a;
+  --bg-surface: #131c2e;
+  --bg-surface-hover: #1e293b;
+
+  --primary-orange: #f97316;
+  --primary-orange-hover: #ea580c;
+  --accent-cyan: #06b6d4;
+  --accent-emerald: #10b981;
+
+  --text-light: #ffffff;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-accent: rgba(249, 115, 22, 0.45);
+
+  --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   Barra Superior (inspirada no header de vladcruz.com.br, versão flat)
+   ========================================================================== */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 28px;
+  background-color: rgba(9, 13, 22, 0.88);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.brand-badge {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brand-name {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-light);
+  letter-spacing: -0.02em;
+}
+
+.brand-sub {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--primary-orange);
+  letter-spacing: 0.02em;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent-cyan);
+  animation: pulseDot 1.6s ease-in-out infinite;
+}
+
+.status-pill.is-docking .status-dot {
+  background-color: var(--primary-orange);
+}
+
+.status-pill.is-arrived .status-dot {
+  background-color: var(--accent-emerald);
+}
+
+/* ==========================================================================
+   Botões Flat (cores de vladcruz.com.br)
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 18px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease, opacity 0.2s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background-color: var(--primary-orange);
+  color: var(--text-light);
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-orange-hover);
+}
+
+.btn-secondary {
+  background-color: var(--bg-surface);
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+  background-color: var(--bg-surface-hover);
+  border-color: var(--border-accent);
+}
+
+.btn.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  display: none;
+}
+
+/* ==========================================================================
+   Palco SVG Fullscreen
+   ========================================================================== */
+.stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--bg-main);
+}
+
+.scene-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+
+/* Micro-animações vetoriais */
+.beacon-blink {
+  animation: beaconPulse 2.1s ease-in-out infinite;
+}
+
+.beacon-blink-alt {
+  animation: beaconPulse 2.1s ease-in-out 1.05s infinite;
+}
+
+/* Balão de fala do Capitão Vladmir */
+.speech-bubble {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 85% 100%;
+  transition: opacity 0.35s ease;
+}
+
+.speech-bubble.is-visible {
+  opacity: 1;
+  animation: bubblePop 0.65s cubic-bezier(0.22, 1.4, 0.36, 1) forwards;
+}
+
+/* ==========================================================================
+   Card de Boas-Vindas Flat (posicionado para nunca cobrir o Capitão)
+   ========================================================================== */
+.welcome-card {
+  position: fixed;
+  left: 28px;
+  bottom: 58px;
+  z-index: 25;
+  width: min(410px, calc(100vw - 56px));
+  padding: 22px 24px;
+  border-radius: var(--radius-lg);
+  background-color: rgba(15, 23, 42, 0.94);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--primary-orange);
+  opacity: 0;
+  transform: translateY(22px);
+  pointer-events: none;
+  transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.welcome-card.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.welcome-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--accent-emerald);
+}
+
+.eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--accent-emerald);
+}
+
+.welcome-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--text-light);
+  margin-bottom: 10px;
+}
+
+.welcome-title .accent-text {
+  color: var(--primary-orange);
+}
+
+.welcome-copy {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+
+.welcome-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.chip {
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+.chip-orange {
+  background-color: rgba(249, 115, 22, 0.14);
+  border-color: rgba(249, 115, 22, 0.35);
+  color: #fdba74;
+}
+
+.chip-cyan {
+  background-color: rgba(6, 182, 212, 0.14);
+  border-color: rgba(6, 182, 212, 0.35);
+  color: #67e8f9;
+}
+
+.chip-slate {
+  background-color: rgba(148, 163, 184, 0.12);
+  border-color: rgba(148, 163, 184, 0.25);
+  color: var(--text-primary);
+}
+
+.welcome-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   Barra de Progresso da Travessia (rodapé discreto)
+   ========================================================================== */
+.voyage-bar {
+  position: fixed;
+  left: 28px;
+  right: 28px;
+  bottom: 16px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.voyage-steps {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.voyage-step.is-active {
+  color: var(--primary-orange);
+}
+
+.voyage-step.is-done {
+  color: var(--text-secondary);
+}
+
+.voyage-track {
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.voyage-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background-color: var(--primary-orange);
+}
+
+/* ==========================================================================
+   Keyframes
+   ========================================================================== */
+@keyframes pulseDot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes beaconPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes bubblePop {
+  0% {
+    opacity: 0;
+    transform: translate(384px, -206px) scale(0.45);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(384px, -206px) scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(384px, -206px) scale(1);
+  }
+}
+
+/* ==========================================================================
+   Responsividade (Mobile & Tablets)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .topbar {
+    padding: 12px 16px;
+  }
+
+  .status-pill {
+    display: none;
+  }
+
+  .welcome-card {
+    left: 14px;
+    right: 14px;
+    bottom: 48px;
+    width: auto;
+    padding: 16px 18px;
+  }
+
+  .welcome-copy {
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+  }
+
+  .voyage-bar {
+    left: 14px;
+    right: 14px;
+    bottom: 12px;
+  }
+}

@@ -1,0 +1,9 @@
+services:
+  curso-docker-welcome:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: curso-docker-vlad
+    ports:
+      - "8080:80"
+    restart: unless-stopped
