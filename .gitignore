@@ -1,0 +1,6 @@
+curso/
+venv/
+pycache/
+*.pyc
+data/
+*.tar

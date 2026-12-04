@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  sistema-tarefas:
+    # Constrói a imagem a partir do Dockerfile na pasta atual
+    build: .
+    container_name: container-sistema-tarefas
+    
+    # Mapeia a porta 5000 da máquina local para a porta 5000 do contêiner
+    ports:
+      - "5000:5000"
+
+    # =========================================================================
+    # TESTE DE PERSISTÊNCIA DE DADOS (BIND MOUNT)
+    # Cenário A (Sem Persistência): Deixe as linhas abaixo comentadas com '#'
+    # Cenário B (Com Persistência): Remova o '#' para salvar na pasta local
+    # =========================================================================
+    # volumes:
+    #   - ./data:/app/data
+    
+    volumes:
+      - ./data:/app/data
+
+    restart: unless-stopped
