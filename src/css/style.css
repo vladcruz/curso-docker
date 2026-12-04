@@ -242,9 +242,9 @@ body {
   width: min(410px, calc(100vw - 56px));
   padding: 22px 24px;
   border-radius: var(--radius-lg);
-  background-color: rgba(15, 23, 42, 0.94);
-  border: 1px solid var(--border-subtle);
-  border-left: 4px solid var(--primary-orange);
+  background-color: rgba(15, 23, 42, 0.92);
+  border: 1px solid var(--border-accent);
+  backdrop-filter: blur(8px);
   opacity: 0;
   transform: translateY(22px);
   pointer-events: none;
@@ -411,15 +411,15 @@ body {
 @keyframes bubblePop {
   0% {
     opacity: 0;
-    transform: translate(384px, -206px) scale(0.45);
+    transform: scale(0.45);
   }
   70% {
     opacity: 1;
-    transform: translate(384px, -206px) scale(1.06);
+    transform: scale(1.06);
   }
   100% {
     opacity: 1;
-    transform: translate(384px, -206px) scale(1);
+    transform: scale(1);
   }
 }
 

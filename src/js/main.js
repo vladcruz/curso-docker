@@ -118,7 +118,7 @@
     // para que o Capitão + Balão fiquem no quadrante centro-direita e o card
     // de boas-vindas no canto inferior esquerdo respire com folga.
     const camX = isMobile ? captainWorldX - 42 : captainWorldX - 68;
-    const camY = isMobile ? captainWorldY + 18 : captainWorldY - 12;
+    const camY = isMobile ? captainWorldY + 14 : captainWorldY - 22;
 
     return { camX, camY, viewWidth: targetWidth, viewHeight: targetHeight };
   }
